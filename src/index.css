@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-night-950 text-slate-200 font-body antialiased;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-night-800/90 border border-night-600/80 rounded-xl backdrop-blur-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-display font-semibold rounded-lg transition-all duration-150 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none;
+  }
+  .btn-primary {
+    @apply btn bg-amber-400 text-night-950 hover:bg-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.25)];
+  }
+  .btn-blue {
+    @apply btn bg-sky-500 text-white hover:bg-sky-400 shadow-[0_0_20px_rgba(56,189,248,0.25)];
+  }
+  .btn-ghost {
+    @apply btn bg-night-700/70 text-slate-200 hover:bg-night-600 border border-night-600;
+  }
+  .input {
+    @apply w-full bg-night-900 border border-night-600 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400/70 focus:ring-1 focus:ring-sky-400/40 transition-colors;
+  }
+  .label {
+    @apply block text-xs font-medium text-slate-400 mb-1.5;
+  }
+}
+
+/* Digital digits for the online counter */
+.tabular-digits {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Odometer digit column */
+.odometer-digit {
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1em;
+}
+.odometer-strip {
+  display: inline-flex;
+  flex-direction: column;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.odometer-strip > span {
+  height: 1em;
+  line-height: 1em;
+  display: block;
+}
+
+/* subtle grid texture for the page background */
+.bg-grid-texture {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* hide scrollbar for horizontal chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
